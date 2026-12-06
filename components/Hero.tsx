@@ -1,51 +1,71 @@
-import Image from "next/image";
-import NeuronBackground from "./NeuronBackground";
+import fs from "node:fs";
+import path from "node:path";
+import BrainHeadAnimation from "./BrainHeadAnimation";
 
+// Drop the licensed Getty clip here and the hero switches to it automatically.
+const VIDEO_FILE = "videos/hero.mp4";
+const hasVideo = fs.existsSync(path.join(process.cwd(), "public", VIDEO_FILE));
+
+/**
+ * Hero banner modelled on sandiegoneuropsychology.com:
+ * dark band, centred name + copper tagline on the left,
+ * a 16:9 video panel on the right.
+ */
 export default function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-[#040813] text-white">
-      {/* animated neuron background */}
-      <div className="absolute inset-0 -z-10">
-        <NeuronBackground />
-      </div>
-      {/* darken the left side so text stays readable */}
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#040813]/90 via-[#040813]/45 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-t from-[#040813]/70 to-transparent" />
-
-      <div className="mx-auto flex min-h-[520px] max-w-7xl items-center px-4 py-16 sm:px-6 md:min-h-[78vh] lg:px-8">
-        <div className="max-w-xl">
-          <h1 className="animate-fade-up">
-            <Image
-              src="/images/logo.png"
-              alt="Dr. Khawar Anwar – Neurosurgeon & Endoscopic Spine Surgeon"
-              width={451}
-              height={217}
-              priority
-              className="h-auto w-[280px] brightness-0 invert sm:w-[380px]"
-            />
+    <section className="relative overflow-hidden bg-[#0e1920]">
+      <div className="relative mx-auto flex max-w-[1000px] flex-col md:block md:h-[400px]">
+        {/* text block */}
+        <div className="relative z-10 px-4 pt-10 pb-6 text-center md:absolute md:top-1/2 md:left-0 md:w-[400px] md:-translate-y-1/2 md:p-0 lg:w-[430px]">
+          {/* headline rises line by line, then the text and button fade up one after another */}
+          <h1 className="text-white">
+            <span className="block overflow-hidden pb-1">
+              <span className="block animate-line-up text-[26px] leading-tight font-bold tracking-tight [animation-delay:250ms] sm:text-[30px]">
+                Dr. Khawar Anwar
+              </span>
+            </span>
+            <span className="mt-1 block overflow-hidden pb-1">
+              <span className="block animate-line-up text-[17px] leading-tight font-light text-white/90 [animation-delay:450ms] sm:text-[21px]">
+                MBBS, MS Neurosurgery, FACS (USA), FISR
+              </span>
+            </span>
           </h1>
-
-          <p className="animate-fade-up mt-8 font-serif text-xl leading-snug text-[#cfe2ff] [animation-delay:150ms] sm:text-2xl">
-            <strong className="font-semibold text-white">Consultant Neurosurgeon</strong> &amp;{" "}
-            <strong className="font-semibold text-white">Spine Surgeon</strong>
+          <p className="animate-fade-up mt-4 text-[14px] leading-snug font-bold text-white [animation-delay:700ms] sm:text-[16px]">
+            Satisfied &middot; Highly Skilled Neurosurgeon &middot; Internationally Recognized
+          </p>
+          <p className="animate-fade-up mt-4 text-[16px] leading-snug font-bold text-brand [animation-delay:850ms] sm:text-[19px]">
+            Consultant Neurosurgeon &amp; Spine Surgeon
             <br />
-            <span className="italic">PINS / Lahore General Hospital, Lahore</span>
+            <span className="font-bold text-white/80 italic">PINS / Lahore General Hospital, Lahore</span>
           </p>
-
-          <p className="animate-fade-up mt-4 text-sm tracking-wide text-[#9dbcf0] [animation-delay:300ms] sm:text-base">
-            MBBS, MS Neurosurgery, CHPE, FISR · Fellow AO Spine (Switzerland), EANS (Belgium), CNS (USA)
-          </p>
-
-          <div className="animate-fade-up mt-10 [animation-delay:450ms]">
+          <div className="animate-fade-up mt-6 [animation-delay:1000ms]">
             <a
               href="https://wa.me/923337574732"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-md bg-[#1d5ea8] px-8 py-3.5 text-base font-semibold text-white shadow-lg shadow-[#1d5ea8]/30 transition hover:-translate-y-0.5 hover:bg-[#074384]"
+              data-shine=""
+              className="btn-ripple inline-block rounded-full bg-brand px-7 py-3 text-xs font-bold tracking-[0.12em] text-white uppercase shadow-lg shadow-black/30 transition hover:bg-brand-dark"
             >
               Book Appointment
             </a>
           </div>
+        </div>
+
+        {/* video panel (right side, like the reference) */}
+        <div className="relative aspect-video w-full animate-hero-media md:absolute md:top-[20px] md:left-[51%] md:h-[360px] md:w-[640px] md:[mask-image:linear-gradient(to_right,transparent,black_14%,black_88%,transparent)]">
+          {hasVideo ? (
+            <video
+              className="block h-full w-full object-cover"
+              src={`/${VIDEO_FILE}`}
+              autoPlay
+              muted
+              playsInline
+              preload="auto"
+              aria-hidden="true"
+            />
+          ) : (
+            <BrainHeadAnimation />
+          )}
         </div>
       </div>
     </section>

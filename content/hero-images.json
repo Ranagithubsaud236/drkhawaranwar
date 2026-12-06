@@ -1,0 +1,384 @@
+{
+ "Awake.html": {
+  "src": "/images/heroes/awake.jpg",
+  "alt": "A group of surgeons in a hospital operating room",
+  "credit": "https://unsplash.com/photos/a-group-of-surgeons-in-a-hospital-operating-room-0m4ZNiUcFy8",
+  "w": 2000,
+  "h": 1333
+ },
+ "Headache.HTML": {
+  "src": "/images/heroes/headache.jpg",
+  "alt": "A man with eyes closed holding his temples with both hands",
+  "credit": "https://unsplash.com/photos/man-holding-temples-with-eyes-closed-gK_ifZrZ0oc",
+  "w": 2000,
+  "h": 1125
+ },
+ "Miniman Invasive.html": {
+  "src": "/images/heroes/miniman-invasive.jpg",
+  "alt": "White pasta on white paper",
+  "credit": "https://unsplash.com/photos/white-pasta-on-white-paper-OijVdM3Zx4I",
+  "w": 2000,
+  "h": 1331
+ },
+ "Neuronavigation.html": {
+  "src": "/images/heroes/neuronavigation.jpg",
+  "alt": "Surgeons operate while viewing the procedure on a large screen",
+  "credit": "https://unsplash.com/photos/surgeons-operate-while-viewing-the-procedure-on-a-large-screen-7Vh3sDKvb64",
+  "w": 2000,
+  "h": 1333
+ },
+ "Stroke.HTML": {
+  "src": "/images/heroes/stroke.jpg",
+  "alt": "A doctor in a white coat talking to a patient in a hospital bed",
+  "credit": "https://unsplash.com/photos/doctor-talking-to-hospital-patient-DK--4VWK1tw",
+  "w": 2000,
+  "h": 1333
+ },
+ "Surgeries.html": {
+  "src": "/images/heroes/surgeries.jpg",
+  "alt": "Surgeons perform operation under bright lights",
+  "credit": "https://unsplash.com/photos/surgeons-perform-operation-under-bright-lights-_Ja9A239xTo",
+  "w": 2000,
+  "h": 1429
+ },
+ "AI.html": {
+  "src": "/images/heroes/ai.jpg",
+  "alt": "Surgeons in blue scrubs operate on a patient with monitors displaying medical data",
+  "credit": "https://unsplash.com/photos/surgeons-in-blue-scrubs-operate-on-a-patient-with-monitors-displaying-medical-data-P9w9U_VyshQ",
+  "w": 2000,
+  "h": 1334
+ },
+ "brain-aneurysm-treatment-lahore": {
+  "src": "/images/heroes/brain-aneurysm-vessels.jpg",
+  "alt": "Brain surface showing its network of blood vessels",
+  "credit": "https://pixabay.com/photos/brain-neurology-spirit-anatomy-2749313/",
+  "position": "50% 50%",
+  "w": 1280,
+  "h": 851
+ },
+ "brain-hemorrhage-treatment-lahore": {
+  "src": "/images/heroes/brain-hemorrhage-treatment-lahore.jpg",
+  "alt": "A black and white photo of various mri images",
+  "credit": "https://unsplash.com/photos/a-black-and-white-photo-of-various-mri-images-BDKid0yJcAk",
+  "w": 2000,
+  "h": 1333
+ },
+ "brain-tumor-surgery-lahore": {
+  "src": "/images/heroes/brain-tumor-surgery-lahore.jpg",
+  "alt": "Two doctors examining a brain mri scan together",
+  "credit": "https://unsplash.com/photos/two-doctors-examining-a-brain-mri-scan-together-AB0r9z7eRYg",
+  "w": 2000,
+  "h": 1125
+ },
+ "cervical-spondylosis-treatment-lahore": {
+  "src": "/images/heroes/cervical-spondylosis-treatment-lahore.jpg",
+  "alt": "A woman with her back to the camera",
+  "credit": "https://unsplash.com/photos/a-woman-with-her-back-to-the-camera-Rtczb9jxBtk",
+  "w": 2000,
+  "h": 1333
+ },
+ "endoscopic-brain-surgery-lahore": {
+  "src": "/images/heroes/endoscopic-brain-surgery-lahore.jpg",
+  "alt": "Surgeons performing surgery in a modern operating room",
+  "credit": "https://unsplash.com/photos/surgeons-performing-surgery-in-a-modern-operating-room-vfy71fExF7g",
+  "w": 2000,
+  "h": 1334
+ },
+ "endoscopic-discectomy-lahore": {
+  "src": "/images/heroes/endoscopic-discectomy-lahore.jpg",
+  "alt": "Woman wearing a white ribbed band and denim shorts",
+  "credit": "https://unsplash.com/photos/woman-wearing-a-white-ribbed-band-and-denim-shorts-rArjMQ0rT7Y",
+  "w": 2000,
+  "h": 1333
+ },
+ "endoscopic-pituitary-surgery-lahore": {
+  "src": "/images/heroes/endoscopic-pituitary-surgery-lahore.jpg",
+  "alt": "Brown brain decor in selective-focus photography",
+  "credit": "https://unsplash.com/photos/brown-brain-decor-in-selective-focus-photography-3KGF9R_0oHs",
+  "w": 2000,
+  "h": 1125
+ },
+ "endoscopic-spine-surgery-lahore": {
+  "src": "/images/heroes/endoscopic-spine-surgery-lahore.jpg",
+  "alt": "People wearing surgical clothes inside operating room",
+  "credit": "https://unsplash.com/photos/people-wearing-surgical-clothes-inside-operating-room-y5hQCIn1c6o",
+  "w": 2000,
+  "h": 1333
+ },
+ "glioma-surgery-lahore": {
+  "src": "/images/heroes/glioma-surgery-lahore.jpg",
+  "alt": "Two medical professionals in white coats reviewing a brain scan on computer monitors",
+  "credit": "https://unsplash.com/photos/medical-professionals-reviewing-brain-scan-5VkNa1LrS8A",
+  "w": 2000,
+  "h": 1333
+ },
+ "meningioma-surgery-lahore": {
+  "src": "/images/heroes/meningioma-surgery-lahore.jpg",
+  "alt": "Doctor shows patient brain scans on tablet",
+  "credit": "https://unsplash.com/photos/doctor-shows-patient-brain-scans-on-tablet-X_tBkG0U9yM",
+  "w": 2000,
+  "h": 1125
+ },
+ "neurosurgeon-lahore": {
+  "src": "/images/heroes/neurosurgeon-lahore.jpg",
+  "alt": "Doctor and nurse during operation",
+  "credit": "https://unsplash.com/photos/doctor-and-nurse-during-operation-z8ofh6Zkn4k",
+  "w": 2000,
+  "h": 1333
+ },
+ "pituitary-tumor-surgery-lahore": {
+  "src": "/images/heroes/pituitary-tumor-surgery-lahore.jpg",
+  "alt": "Doctor shows x-ray scan to an elderly patient",
+  "credit": "https://unsplash.com/photos/doctor-shows-x-ray-scan-to-an-elderly-patient-Tn0fjekZemA",
+  "w": 2000,
+  "h": 1125
+ },
+ "sciatica-treatment-lahore": {
+  "src": "/images/heroes/sciatica-nerve-leg.jpg",
+  "alt": "Sciatic nerve pain running down the back of the leg",
+  "credit": "https://pixabay.com/illustrations/ai-generated-pain-leg-injury-9086999/",
+  "position": "50% 55%",
+  "w": 1280,
+  "h": 853
+ },
+ "skull-base-tumor-surgery-lahore": {
+  "src": "/images/heroes/skull-base-tumor-surgery-lahore.jpg",
+  "alt": "Doctors examine a skull x-ray in a bright room",
+  "credit": "https://unsplash.com/photos/doctors-examine-a-skull-x-ray-in-a-bright-room-vCSXxfKkL-w",
+  "w": 2000,
+  "h": 1125
+ },
+ "slip-disc-treatment-lahore": {
+  "src": "/images/heroes/slip-disc-treatment-lahore.jpg",
+  "alt": "Woman in white sleeveless dress",
+  "credit": "https://unsplash.com/photos/woman-in-white-sleeveless-dress-aqXhGc0idgY",
+  "w": 2000,
+  "h": 1333
+ },
+ "spinal-fracture-surgery-lahore": {
+  "src": "/images/heroes/spinal-fracture-surgery-lahore.jpg",
+  "alt": "A man in a white lab coat pointing to an x - ray",
+  "credit": "https://unsplash.com/photos/a-man-in-a-white-lab-coat-pointing-to-an-x-ray-tFkXIxtYVjw",
+  "w": 2000,
+  "h": 1333
+ },
+ "spinal-stenosis-surgery-lahore": {
+  "src": "/images/heroes/spinal-stenosis-surgery-lahore.jpg",
+  "alt": "White and yellow ice cream with cone",
+  "credit": "https://unsplash.com/photos/white-and-yellow-ice-cream-with-cone-1eL99eGXp0g",
+  "w": 2000,
+  "h": 1331
+ },
+ "spine-conditions-lahore": {
+  "src": "/images/heroes/spine-conditions-lahore.jpg",
+  "alt": "Hands embracing a woman's back",
+  "credit": "https://unsplash.com/photos/hands-embracing-a-womans-back-v4KVuvBEBYk",
+  "w": 2000,
+  "h": 1333
+ },
+ "spine-surgery-lahore": {
+  "src": "/images/heroes/spine-surgery-lahore.jpg",
+  "alt": "Two surgeons in blue scrubs and masks performing a procedure in an operating room",
+  "credit": "https://unsplash.com/photos/surgeons-performing-procedure-in-operating-room-E285pJbC4uE",
+  "w": 2000,
+  "h": 1333
+ },
+ "spondylolisthesis-treatment-lahore": {
+  "src": "/images/heroes/spondylolisthesis-treatment-lahore.jpg",
+  "alt": "White and yellow cake on white table",
+  "credit": "https://unsplash.com/photos/white-and-yellow-cake-on-white-table-n8H0vAfGceM",
+  "w": 2000,
+  "h": 1333
+ },
+ "vascular-neurosurgery-lahore": {
+  "src": "/images/heroes/vascular-head-anatomy.jpg",
+  "alt": "Anatomy of the head showing the blood vessels of the brain and neck",
+  "credit": "https://pixabay.com/illustrations/ai-generated-anatomy-human-head-8995217/",
+  "position": "50% 32%",
+  "w": 1280,
+  "h": 1280
+ },
+ "medical tourisem.html": {
+  "src": "/images/heroes/medical-tourism-dr-khawar.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon, Lahore",
+  "position": "50% 38%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:minimally-invasive-spine-surgery-in-lahore-faster-recovery-with-dr-kha": {
+  "src": "/images/heroes/dr-khawar-g13.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:what-does-recovery-after-neurosurgery-look-like-expert-recovery-guide": {
+  "src": "/images/heroes/blog-what-does-recovery-after-neurosurgery-look-like-expert-recov.jpg",
+  "alt": "Woman on bed holding plastic cup",
+  "credit": "https://unsplash.com/photos/woman-on-bed-holding-plastic-cup-Gj65EQ7GiwQ",
+  "w": 2000,
+  "h": 1333
+ },
+ "blog:is-back-pain-a-reason-to-see-a-neurosurgeon-signs-you-should-never-ign": {
+  "src": "/images/heroes/blog-is-back-pain-a-reason-to-see-a-neurosurgeon-signs-you-should.jpg",
+  "alt": "Woman in white tank top and blue denim shorts sitting on bed",
+  "credit": "https://unsplash.com/photos/woman-in-white-tank-top-and-blue-denim-shorts-sitting-on-bed-xWlsYJU4ynE",
+  "w": 2000,
+  "h": 1333
+ },
+ "blog:is-brain-surgery-very-risky-everything-you-need-to-know-before-treatme": {
+  "src": "/images/heroes/dr-khawar-g4.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 28%",
+  "w": 2400,
+  "h": 3600
+ },
+ "blog:brain-tumor-symptoms-early-warning-signs-you-should-never-ignore": {
+  "src": "/images/heroes/dr-khawar-g8.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "60% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:brain-hemorrhage-doctor-in-lahore-when-to-see-a-neurosurgeon-immediate": {
+  "src": "/images/heroes/blog-brain-hemorrhage-doctor-in-lahore-when-to-see-a-neurosurgeon.jpg",
+  "alt": "A man laying in a hospital bed with an oxygen tube attached to his face",
+  "credit": "https://unsplash.com/photos/a-man-laying-in-a-hospital-bed-with-an-oxygen-tube-attached-to-his-face-BuuC4y5owhU",
+  "w": 2000,
+  "h": 1500
+ },
+ "blog:best-neurosurgeon-in-lahore-expert-brain-and-spine-care-by-dr-khawar-a": {
+  "src": "/images/heroes/dr-khawar-g6.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 27%",
+  "w": 2400,
+  "h": 3600
+ },
+ "blog:endoscopic-spine-surgeon-in-lahore-advanced-minimally-invasive-spine-t": {
+  "src": "/images/heroes/dr-khawar-g2.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:brain-surgeon-in-lahore-expert-diagnosis-and-advanced-brain-surgery-by": {
+  "src": "/images/heroes/dr-khawar-g9.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 3600
+ },
+ "blog:neurosurgeon-vs-orthopedic-surgeon-for-back-pain-who-should-you-see": {
+  "src": "/images/heroes/dr-khawar-g7.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 32%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:numbness-or-tingling-in-hands-when-it-could-be-a-cervical-spine-proble": {
+  "src": "/images/heroes/blog-numbness-or-tingling-in-hands-when-it-could-be-a-cervical-sp.jpg",
+  "alt": "Woman holding her hand with pain",
+  "credit": "https://unsplash.com/photos/woman-holding-her-hand-with-pain-S52_QspnHYI",
+  "w": 2000,
+  "h": 1333
+ },
+ "blog:endoscopic-spine-surgery-in-lahore-what-patients-should-know": {
+  "src": "/images/heroes/dr-khawar-g11.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:awake-brain-surgery-what-it-is-and-why-it-s-used": {
+  "src": "/images/heroes/dr-khawar-g3.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 3600
+ },
+ "blog:endoscopic-brain-surgeon-advanced-minimally-invasive-neuro-care-by-dr": {
+  "src": "/images/heroes/dr-khawar-g1.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 27%",
+  "w": 2400,
+  "h": 3600
+ },
+ "blog:endoscopic-laser-spine-surgery-advanced-minimally-invasive-spine-treat": {
+  "src": "/images/heroes/dr-khawar-g6.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 27%",
+  "w": 2400,
+  "h": 3600
+ },
+ "blog:best-neurosurgeon-in-pakistan-for-brain-tumor-treatment": {
+  "src": "/images/heroes/blog-best-neurosurgeon-in-pakistan-for-brain-tumor-treatment.jpg",
+  "alt": "A group of red and white brain models",
+  "credit": "https://unsplash.com/photos/a-group-of-red-and-white-brain-models-uhbFIkNhlXs",
+  "w": 2000,
+  "h": 1125
+ },
+ "blog:top-spine-surgeon-in-pakistan-for-chronic-back-pain": {
+  "src": "/images/heroes/blog-top-spine-surgeon-in-pakistan-for-chronic-back-pain.jpg",
+  "alt": "Woman in black tank top covering her face",
+  "credit": "https://unsplash.com/photos/woman-in-black-tank-top-covering-her-face-9xLc5AJQNIs",
+  "w": 2000,
+  "h": 1333
+ },
+ "blog:endoscopic-brain-surgery-in-pakistan-by-dr-khawar-anwar": {
+  "src": "/images/heroes/dr-khawar-g10.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:best-doctor-for-slip-disc-surgery-in-pakistan": {
+  "src": "/images/heroes/blog-best-doctor-for-slip-disc-surgery-in-pakistan.jpg",
+  "alt": "Close-up photo of brown bone",
+  "credit": "https://unsplash.com/photos/close-up-photo-of-brown-bone-co597efdV7A",
+  "w": 2000,
+  "h": 1333
+ },
+ "blog:top-neurosurgeon-in-pakistan-for-head-injury-treatment": {
+  "src": "/images/heroes/blog-top-neurosurgeon-in-pakistan-for-head-injury-treatment.jpg",
+  "alt": "Man sitting on bed with hand over face",
+  "credit": "https://unsplash.com/photos/man-sitting-on-bed-with-hand-over-face-Jp0OJlXqVfE",
+  "w": 2000,
+  "h": 1125
+ },
+ "blog:brain-hemorrhage-treatment-by-leading-neurosurgeon-in-pakistan": {
+  "src": "/images/heroes/dr-khawar-g8.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "60% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:why-choose-dr-khawar-anwar-for-spine-surgery-in-pakistan": {
+  "src": "/images/heroes/dr-khawar-g5.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:symptoms-that-mean-you-need-a-neurosurgeon-immediately": {
+  "src": "/images/heroes/blog-symptoms-that-mean-you-need-a-neurosurgeon-immediately.jpg",
+  "alt": "Woman with eyes closed and wrinkled nose",
+  "credit": "https://unsplash.com/photos/woman-with-eyes-closed-and-wrinkled-nose-g2fzp6YWJOg",
+  "w": 2000,
+  "h": 1125
+ },
+ "blog:best-neurosurgeon-in-lahore-for-brain-and-spine-problems": {
+  "src": "/images/heroes/dr-khawar-g13.jpg",
+  "alt": "Dr. Khawar Anwar, Consultant Neurosurgeon & Spine Surgeon",
+  "position": "50% 30%",
+  "w": 2400,
+  "h": 1600
+ },
+ "blog:modern-treatment-for-sciatica-pain-in-pakistan": {
+  "src": "/images/heroes/sciatica-nerve-leg.jpg",
+  "alt": "Sciatic nerve pain running down the back of the leg",
+  "credit": "https://pixabay.com/illustrations/ai-generated-pain-leg-injury-9086999/",
+  "position": "50% 55%",
+  "w": 1280,
+  "h": 853
+ }
+}
