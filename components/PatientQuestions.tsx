@@ -1,6 +1,6 @@
-import { ChevronDown, HelpCircle } from "lucide-react";
+import Image from "next/image";
 import { faqJsonLd, ldScript } from "@/lib/schema";
-import SectionHeading from "./SectionHeading";
+import FaqAccordion from "./FaqAccordion";
 
 /**
  * "What Patients Ask" – the questions patients most often type into Google and AI assistants
@@ -22,8 +22,8 @@ const QA: { q: string; a: string }[] = [
     a: 'Endoscopic spine surgery removes the disc fragment pressing on a nerve through a small cut of about 8 mm using a camera. Most patients walk the same day and return home quickly. See <a href="/endoscopic-discectomy-lahore">endoscopic discectomy</a>.',
   },
   {
-    q: "When should I see a neurosurgeon for back or neck pain?",
-    a: "See a specialist if pain has not improved after several weeks, spreads into the leg or arm, or comes with weakness or numbness. Go to the emergency department straight away if you have numbness between the legs, new bladder or bowel problems, or rapidly worsening weakness.",
+    q: "When should I consult a neurosurgeon for back or neck pain?",
+    a: "Consult a specialist if pain has not improved after several weeks, spreads into the leg or arm, or comes with weakness or numbness. Go to the emergency department straight away if you have numbness between the legs, new bladder or bowel problems, or rapidly worsening weakness.",
   },
   {
     q: "Can a brain tumour be treated successfully?",
@@ -49,28 +49,38 @@ const QA: { q: string; a: string }[] = [
 
 export default function PatientQuestions() {
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-white px-4 py-16 sm:py-20">
       <script type="application/ld+json" dangerouslySetInnerHTML={ldScript(faqJsonLd(QA))} />
-      <div className="mx-auto max-w-[900px] px-4">
-        <SectionHeading
-          eyebrow="Your Questions, Answered"
-          title="What Patients Ask"
-          subtitle="Straight answers to the questions patients most often ask about brain and spine problems."
+
+      {/* photo panel with rounded corners; the question card floats on the right */}
+      <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[32px] shadow-2xl shadow-ink/20">
+        <Image
+          src="/images/heroes/dr-khawar-g10.jpg"
+          alt=""
+          fill
+          sizes="(min-width: 1240px) 1240px, 100vw"
+          className="scale-105 object-cover object-[38%_30%] blur-[2px]"
         />
-        <div className="mt-10 space-y-3">
-          {QA.map(({ q, a }, i) => (
-            <details key={q} className="group rounded-2xl border border-ink/10 bg-white open:border-brand/40 open:shadow-md open:shadow-ink/5" {...(i === 0 ? { open: true } : {})}>
-              <summary className="flex cursor-pointer list-none items-center gap-3 px-5 py-4 text-[16px] font-bold text-ink [&::-webkit-details-marker]:hidden">
-                <HelpCircle className="size-5 shrink-0 text-brand" aria-hidden="true" />
-                <h3 className="flex-1">{q}</h3>
-                <ChevronDown className="size-5 shrink-0 text-muted transition-transform group-open:rotate-180" aria-hidden="true" />
-              </summary>
-              <p
-                className="px-5 pb-5 pl-[52px] text-[15px] leading-relaxed text-body [&_a]:font-medium [&_a]:text-brand [&_a]:underline [&_a]:underline-offset-4"
-                dangerouslySetInnerHTML={{ __html: a }}
-              />
-            </details>
-          ))}
+        <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/55 to-ink/25" aria-hidden="true" />
+
+        <div className="relative grid items-center gap-10 px-6 py-12 sm:px-12 sm:py-16 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14 lg:px-16 lg:py-20">
+          {/* left: label, big headline, intro */}
+          <div className="text-white">
+            <p className="text-sm font-semibold tracking-[0.12em] text-white/80 uppercase">FAQ</p>
+            <h2 className="mt-4 text-[34px] leading-[1.12] font-extrabold tracking-tight sm:text-[46px]">
+              Got Questions? We&rsquo;ve Got Answers
+            </h2>
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed font-medium text-white/90">
+              Straight answers to the questions patients most often ask about brain and spine problems, surgery and
+              booking a consultation.
+            </p>
+          </div>
+
+          {/* right: gradient question card */}
+          <div className="rounded-[28px] bg-gradient-to-br from-[#0a9a96] via-[#0a7fb5] to-brand-dark p-7 shadow-2xl shadow-black/30 sm:p-10">
+            <p className="text-[26px] leading-tight font-bold text-white sm:text-[32px]">Do You Have Questions?</p>
+            <FaqAccordion qa={QA} initial={4} />
+          </div>
         </div>
       </div>
     </section>

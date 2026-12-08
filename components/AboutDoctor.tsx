@@ -109,7 +109,7 @@ export default function AboutDoctor() {
             href="https://wa.me/923337574732"
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand/30 transition hover:bg-brand-dark"
+            className="group mt-8 inline-flex items-center gap-2 btn-book rounded-full px-7 py-3.5 text-sm font-bold shadow-lg shadow-[#ffd700]/40 transition"
           >
             Book Appointment
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />

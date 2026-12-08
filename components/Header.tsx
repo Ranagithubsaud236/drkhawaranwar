@@ -4,15 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Activity, ArrowRight, Award, Bone, Bot, Brain, Globe, PlayCircle, ChevronDown, Crosshair, Eye, HeartPulse, MapPin, Menu, Phone, X, Zap } from "lucide-react";
 import { useEffect, useState } from "react";
+import LanguageToggle from "@/components/LanguageToggle";
 
 /**
  * Site header modelled on fourthcornerneuro.com:
- * orange top bar (phone, links, social circles) + white main bar
- * (logo, menu with dropdowns, orange call-to-action button).
+ * navy top bar (phone, links, social circles) + white main bar
+ * (logo, menu with dropdowns, blue call-to-action button).
  * All links and labels are exactly as on the current site.
  */
 
-const ORANGE = "#f08623";
+const TOPBAR = "#074384"; // navy top bar of the live site
+
 const TEXT = "#333333";
 
 type NavLink = { label: string; href: string; sub?: boolean };
@@ -97,7 +99,7 @@ const NAV: NavItem[] = [
   { label: "Contact", href: "/Contact.html" },
 ];
 
-// secondary links shown in the orange top bar (like the reference's "COVID-19" link)
+// secondary links shown in the navy top bar (like the reference's "COVID-19" link)
 const TOP_LINKS: NavLink[] = [
   { label: "Patient Testimonials", href: "/patient-testimonials.html" },
   { label: "Privacy Policy", href: "/Privavy%20Policy.html" },
@@ -192,7 +194,7 @@ function MenuRow({ link, onClick }: { link: NavLink; onClick?: () => void }) {
   );
 }
 
-/** A parent link with its sub-pages shown as chips under an orange guide line. */
+/** A parent link with its sub-pages shown as chips under a blue guide line. */
 function MenuGroup({ group, onClick }: { group: Group; onClick?: () => void }) {
   return (
     <div className="rounded-2xl bg-surface p-4">
@@ -222,7 +224,7 @@ function MenuGroup({ group, onClick }: { group: Group; onClick?: () => void }) {
 function DesktopItem({ item }: { item: NavItem }) {
   if (!item.children) {
     return (
-      <a href={item.href} className="block px-1 py-2 whitespace-nowrap transition-colors hover:text-[#f08623] xl:px-1.5 min-[1440px]:px-2 2xl:px-2.5 min-[1800px]:px-3">
+      <a href={item.href} className="block px-1 py-2 whitespace-nowrap transition-colors hover:text-[#0078d4] xl:px-1.5 min-[1440px]:px-2 2xl:px-2.5 min-[1800px]:px-3">
         {item.label}
       </a>
     );
@@ -237,7 +239,7 @@ function DesktopItem({ item }: { item: NavItem }) {
       <a
         href={item.href}
         aria-haspopup="true"
-        className="flex items-center px-1 py-2 whitespace-nowrap transition-colors group-focus-within:text-[#f08623] group-hover:text-[#f08623] xl:px-1.5 min-[1440px]:px-2 2xl:px-2.5 min-[1800px]:px-3"
+        className="flex items-center px-1 py-2 whitespace-nowrap transition-colors group-focus-within:text-[#0078d4] group-hover:text-[#0078d4] xl:px-1.5 min-[1440px]:px-2 2xl:px-2.5 min-[1800px]:px-3"
       >
         {item.label}
         <Caret />
@@ -293,7 +295,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                     style={{ color: TEXT }}
                   >
                     {item.label}
-                    <ChevronDown className={`size-5 transition-transform ${open === item.label ? "rotate-180 text-[#f08623]" : ""}`} />
+                    <ChevronDown className={`size-5 transition-transform ${open === item.label ? "rotate-180 text-[#0078d4]" : ""}`} />
                   </button>
                   {open === item.label && (
                     <div className="mb-4 space-y-2">
@@ -308,7 +310,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
                   )}
                 </>
               ) : (
-                <a href={item.href} onClick={onClose} className="block py-3.5 text-[16px] hover:text-[#f08623]" style={{ color: TEXT }}>
+                <a href={item.href} onClick={onClose} className="block py-3.5 text-[16px] hover:text-[#0078d4]" style={{ color: TEXT }}>
                   {item.label}
                 </a>
               )}
@@ -316,7 +318,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           ))}
           {TOP_LINKS.map((l) => (
             <li key={l.label}>
-              <a href={l.href} onClick={onClose} className="block py-3.5 text-[16px] hover:text-[#f08623]" style={{ color: TEXT }}>
+              <a href={l.href} onClick={onClose} className="block py-3.5 text-[16px] hover:text-[#0078d4]" style={{ color: TEXT }}>
                 {l.label}
               </a>
             </li>
@@ -326,8 +328,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
           href={WHATSAPP}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 block rounded-[3px] py-3 text-center font-bold tracking-[0.08em] text-white"
-          style={{ backgroundColor: ORANGE }}
+          className="btn-book mt-4 block rounded-full py-3 text-center font-bold tracking-[0.08em]"
         >
           Book Appointment
         </a>
@@ -358,8 +359,8 @@ export default function Header() {
 
   return (
     <>
-      {/* ---------- orange top bar (scrolls away) ---------- */}
-      <div style={{ backgroundColor: ORANGE }} className="relative z-50 text-white">
+      {/* ---------- navy top bar (scrolls away) ---------- */}
+      <div style={{ backgroundColor: TOPBAR }} className="relative z-50 text-white">
         <div className="mx-auto flex max-w-[1880px] items-center justify-between gap-x-6 px-4 py-2 sm:px-8">
           {/* left: phone */}
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[14px] whitespace-nowrap hover:underline sm:text-[15px]">
@@ -367,8 +368,8 @@ export default function Header() {
             <span className="hidden md:inline">Book Appointment:</span> 03337574732
           </a>
 
-          {/* right: secondary links + social */}
-          <div className="flex items-center gap-6">
+          {/* right: secondary links + social + language switch */}
+          <div className="flex items-center gap-3 sm:gap-6">
           <nav aria-label="Secondary" className="hidden items-center gap-6 lg:flex">
             {TOP_LINKS.map((l) => (
               <a key={l.label} href={l.href} className="text-[15px] whitespace-nowrap hover:underline">
@@ -377,7 +378,7 @@ export default function Header() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1.5">
+          <div className="hidden items-center gap-1.5 min-[420px]:flex">
             {SOCIAL.map((s) => (
               <a
                 key={s.label}
@@ -385,7 +386,7 @@ export default function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={s.label}
-                className="flex size-8 items-center justify-center rounded-full bg-[#333333] text-white transition-colors hover:bg-ink"
+                className="flex size-8 items-center justify-center rounded-full bg-white/15 text-white transition-colors hover:bg-brand"
               >
                 <svg viewBox="0 0 24 24" className="size-4" aria-hidden="true">
                   {s.icon}
@@ -393,6 +394,7 @@ export default function Header() {
               </a>
             ))}
           </div>
+          <LanguageToggle />
           </div>
         </div>
       </div>
@@ -416,8 +418,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               data-shine=""
-              className="btn-ripple hidden w-min rounded-[3px] px-4 py-2.5 text-center text-[15px] leading-[1.35] font-bold tracking-[0.06em] text-white transition hover:brightness-110 sm:block lg:hidden xl:block xl:text-[14px] min-[1440px]:text-[15px] 2xl:text-[16px] min-[1800px]:text-[18px]"
-              style={{ backgroundColor: ORANGE }}
+              className="btn-ripple btn-book hidden w-min rounded-[25px] px-4 py-2.5 text-center text-[15px] leading-[1.35] font-bold tracking-[0.06em] transition sm:block lg:hidden xl:block xl:text-[14px] min-[1440px]:text-[15px] 2xl:text-[16px] min-[1800px]:text-[18px]"
             >
               Book Appointment
             </a>

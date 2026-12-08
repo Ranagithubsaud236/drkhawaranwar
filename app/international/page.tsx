@@ -83,7 +83,7 @@ export default function InternationalPage() {
         <div className="mx-auto grid max-w-[1150px] gap-5 px-4 sm:grid-cols-2 lg:grid-cols-4">
           {HIGHLIGHTS.map(({ icon: Icon, title, text }, i) => (
             <div key={title} className="rounded-2xl bg-surface p-6 ring-1 ring-ink/5">
-              <LiquidCircle color={["#f08623", "#2a9d8f", "#3b6fd8", "#c2410c"][i % 4]} delay={i * 600}>
+              <LiquidCircle color={["#0078d4", "#074384", "#0a5ca8", "#3b82f6"][i % 4]} delay={i * 600}>
                 <Icon className="size-6" aria-hidden="true" />
               </LiquidCircle>
               <p className="mt-4 text-lg font-extrabold text-ink">{title}</p>
@@ -119,7 +119,7 @@ export default function InternationalPage() {
 
       {/* videos */}
       <div id="videos" className="scroll-mt-28">
-        <VideoLibrary />
+        <VideoLibrary bg="bg-white" />
       </div>
 
       {/* international work */}

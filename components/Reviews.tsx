@@ -160,7 +160,7 @@ export default function Reviews() {
                   aria-label={`${i + 1} of ${REVIEWS.length}`}
                   aria-hidden={i !== index}
                 >
-                  <div className="h-full -skew-x-2 border border-ink/15 border-l-4 border-l-brand bg-white shadow-[6px_10px_24px_rgba(24,39,49,0.12)] sm:-skew-x-[14deg]">
+                  <div className="h-full -skew-x-2 border border-ink/15 border-l-4 border-l-brand bg-white shadow-[6px_10px_24px_rgba(6,57,112,0.12)] sm:-skew-x-[14deg]">
                     <div className="skew-x-2 px-6 pt-6 pb-8 sm:skew-x-[14deg] sm:px-20 sm:pt-8 sm:pb-10">
                       <div className="text-left text-[90px] leading-[0.6] font-bold text-brand sm:text-[110px]" aria-hidden="true">
                         &ldquo;

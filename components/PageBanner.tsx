@@ -40,10 +40,10 @@ export default function PageBanner({
     <nav aria-label="Breadcrumb" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-sm font-medium text-white/80">
       {trail.map((c, i) => (
         <span key={i} className="inline-flex items-center gap-2">
-          {i > 0 && <ChevronRight className="size-3.5 text-brand" aria-hidden="true" />}
-          {i === 0 && <Home className="size-4 text-brand" aria-hidden="true" />}
+          {i > 0 && <ChevronRight className="size-3.5 text-brand-light" aria-hidden="true" />}
+          {i === 0 && <Home className="size-4 text-brand-light" aria-hidden="true" />}
           {c.href && i < trail.length - 1 ? (
-            <Link href={c.href} className="hover:text-brand">
+            <Link href={c.href} className="hover:text-brand-light">
               {c.label}
             </Link>
           ) : (
@@ -59,7 +59,7 @@ export default function PageBanner({
   return (
     <>
       {spine ? (
-        <section className={`relative isolate overflow-hidden bg-[#7c87a3] ${hero ? "pb-28 sm:pb-44" : ""}`}>
+        <section className={`relative isolate overflow-hidden bg-[#4f6f9f] ${hero ? "pb-28 sm:pb-44" : ""}`}>
           {/* continuously moving background: a real video if one is added, otherwise the HD spine photo in slow motion */}
           {SPINE_VIDEO ? (
             <video
@@ -79,8 +79,8 @@ export default function PageBanner({
           )}
           <div className="pointer-events-none absolute inset-y-0 left-0 w-1/2 animate-light-sweep bg-gradient-to-r from-transparent via-white/15 to-transparent" aria-hidden="true" />
           {/* blue-grey tint like the reference, darker in the middle so the text stays readable */}
-          <div className="absolute inset-0 bg-[#7d8bb3]/60 mix-blend-multiply" aria-hidden="true" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_45%,rgba(40,52,80,0.42),rgba(40,52,80,0.05))]" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[#3d6aa8]/60 mix-blend-multiply" aria-hidden="true" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_45%,rgba(6,40,82,0.5),rgba(6,40,82,0.06))]" aria-hidden="true" />
           <div className="relative mx-auto max-w-[1150px] px-4 pt-14 pb-16 text-center sm:pt-20 sm:pb-20">
             {breadcrumb}
             <h1 className="mx-auto mt-5 max-w-5xl text-[34px] leading-[1.1] font-bold tracking-[0.02em] text-white uppercase drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)] sm:text-[52px] lg:text-[64px]">
@@ -102,7 +102,7 @@ export default function PageBanner({
               target="_blank"
               rel="noopener noreferrer"
               data-shine=""
-              className="btn-ripple mt-8 inline-block rounded-md bg-brand px-8 py-3.5 text-sm font-semibold tracking-[0.12em] text-white uppercase shadow-lg shadow-black/20 transition hover:bg-brand-dark"
+              className="btn-ripple btn-book mt-8 inline-block rounded-full px-8 py-3.5 text-sm font-bold tracking-[0.12em] uppercase shadow-lg shadow-black/20 transition hover:bg-brand-dark"
             >
               Request Appointment
             </a>
@@ -114,7 +114,7 @@ export default function PageBanner({
             className="absolute inset-0 opacity-[0.07] [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:18px_18px]"
             aria-hidden="true"
           />
-          <div className="absolute -right-24 -bottom-32 size-80 rounded-full bg-brand/20 blur-3xl" aria-hidden="true" />
+          <div className="absolute -right-24 -bottom-32 size-80 rounded-full bg-brand-light/20 blur-3xl" aria-hidden="true" />
           <div className="relative mx-auto max-w-[1150px] px-4 py-14 text-center sm:py-16">
             {breadcrumb}
             <h1 className="mx-auto mt-4 max-w-4xl text-[32px] leading-tight font-bold tracking-tight text-white sm:text-5xl">{title}</h1>

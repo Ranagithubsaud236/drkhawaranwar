@@ -68,8 +68,8 @@ export const SERVICES: Service[] = [
   },
 ];
 
-const DARK = "#182731"; // ink – matches --color-ink
-const ACCENT = "#f08623"; // brand – matches --color-brand
+const DARK = "#063970"; // ink – matches --color-ink
+const ACCENT = "#0078d4"; // brand – matches --color-brand
 
 export function ServiceCard({ s }: { s: Service }) {
   const Icon = s.icon;

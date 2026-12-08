@@ -8,7 +8,7 @@ const BLOCKS: { id: string; icon: LucideIcon; title: string; paragraphs: string[
     icon: Target,
     title: "Our Mission",
     paragraphs: [
-      "Dr. Khawar Anwar is a highly respected and leading minimally invasive brain best Surgical Neurologist in Lahore, recognized for his expertise in precision neurosurgery and commitment to patient-centered care. With years of specialized experience, he combines advanced surgical techniques with modern technology to ensure safer procedures, faster recovery, and better outcomes. His approach focuses not only on delivering successful treatments but also on providing compassionate support, making patients feel comfortable and confident throughout their journey. By dedicating his career to minimally invasive brain and spine surgery, Dr. Khawar Anwar continues to set new standards of excellence in neurosurgical care in Lahore.",
+      "Dr. Khawar Anwar is a highly respected Neurosurgeon & Spine Surgeon in Lahore, specialising in minimally invasive brain and spine surgery and recognized for his expertise in precision neurosurgery and commitment to patient-centered care. With years of specialized experience, he combines advanced surgical techniques with modern technology to ensure safer procedures, faster recovery, and better outcomes. His approach focuses not only on delivering successful treatments but also on providing compassionate support, making patients feel comfortable and confident throughout their journey. By dedicating his career to minimally invasive brain and spine surgery, Dr. Khawar Anwar continues to set new standards of excellence in neurosurgical care in Lahore.",
     ],
   },
   {

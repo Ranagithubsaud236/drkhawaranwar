@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Poppins } from "next/font/google";
+import { Noto_Nastaliq_Urdu, Poppins } from "next/font/google";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import ScrollReveal from "@/components/ScrollReveal";
@@ -14,6 +14,9 @@ const poppins = Poppins({
   style: ["normal", "italic"],
 });
 
+/** Urdu script font, only downloaded when Urdu text is on screen (the language switch). */
+const urdu = Noto_Nastaliq_Urdu({ variable: "--font-urdu-src", subsets: ["arabic"], weight: ["400", "700"], preload: false });
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Dr. Khawar Anwar - Expert Neurosurgeon Lahore",
@@ -23,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${poppins.variable} h-full antialiased`}>
+    <html lang="en" className={`${poppins.variable} ${urdu.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col font-sans">
         <script type="application/ld+json" dangerouslySetInnerHTML={ldScript(physicianJsonLd)} />
         <Header />

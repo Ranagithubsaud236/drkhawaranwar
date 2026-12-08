@@ -10,13 +10,13 @@ import Reviews from "@/components/Reviews";
 import VideoLibrary from "@/components/VideoLibrary";
 import WorkingHours from "@/components/WorkingHours";
 
-// Section order follows the current homepage; "Meet the Doctor" sits between Services and Conditions as requested.
+// Section order: "Meet the Doctor" sits right below the hero, above Our Services, as requested.
 export default function Home() {
   return (
     <>
       <Hero />
-      <OurServices />
       <MeetTheDoctor />
+      <OurServices />
       <ConditionsWeTreat />
       <WorkingHours />
       <VideoLibrary />

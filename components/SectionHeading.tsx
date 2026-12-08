@@ -1,6 +1,6 @@
 import { Brain } from "lucide-react";
 
-/** One heading style for every section: optional small tag, bold navy title, short orange bar, optional intro. */
+/** One heading style for every section: optional small tag, bold navy title, short blue bar, optional intro. */
 export default function SectionHeading({
   title,
   eyebrow,

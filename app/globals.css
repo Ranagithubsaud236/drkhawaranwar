@@ -1,25 +1,30 @@
 @import "tailwindcss";
 
 /*
- * Site-wide design tokens (palette from the fourthcornerneuro.com header):
- *   brand   – orange accent for buttons, links and highlights
- *   ink     – deep navy for headings and dark sections
- *   body    – main text colour
- *   surface – off-white background for alternating sections
+ * Site-wide design tokens – colour theme of the client's live site (drkhawaranwar.com):
+ *   brand       – bright blue for buttons, links and highlights (#0078d4)
+ *   brand-light – sky blue for accents on dark navy backgrounds (#60a5fa)
+ *   ink         – deep navy for headings and dark sections (#063970)
+ *   body        – main text colour
+ *   surface     – pale blue-grey background for alternating sections
  */
 @theme {
-  --color-brand: #f08623;
-  --color-brand-dark: #d8721a;
-  --color-brand-soft: #fdf1e6;
-  --color-ink: #182731;
-  --color-ink-soft: #24394a;
+  --color-brand: #0078d4;
+  --color-brand-dark: #0a5ca8;
+  --color-brand-soft: #e8f4fd;
+  --color-brand-light: #60a5fa;
+  --color-book: #ffd700; /* gold for every "Book Appointment" button (client choice) */
+  --color-book-dark: #f2c200;
+  --color-ink: #063970;
+  --color-ink-soft: #0d479d;
   --color-body: #333333;
-  --color-muted: #5f6b76;
-  --color-surface: #f5f4f2;
+  --color-muted: #55657a;
+  --color-surface: #f2f6f9;
 }
 
 @theme inline {
   --font-sans: var(--font-poppins), "Segoe UI", sans-serif;
+  --font-urdu: var(--font-urdu-src), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
 
   --animate-fade-up: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-review-in: review-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -262,14 +267,15 @@ main {
 /* ---------- booking button: pulse with ripple rings ---------- */
 /* drawn with outline + box-shadow on the button itself, so the light sweep's clipping never hides them */
 .btn-ripple {
+  --ripple: var(--color-brand);
   outline: 2px solid transparent;
   animation: ripple 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 @keyframes ripple {
   0% {
-    outline-color: color-mix(in srgb, var(--color-brand) 70%, transparent);
+    outline-color: color-mix(in srgb, var(--ripple) 70%, transparent);
     outline-offset: 0;
-    box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-brand) 45%, transparent);
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--ripple) 45%, transparent);
     transform: scale(1);
   }
   15% {
@@ -283,6 +289,16 @@ main {
     outline-offset: 12px;
     box-shadow: 0 0 0 22px transparent;
   }
+}
+
+/* gold booking button: navy text for contrast, gold ripple rings */
+.btn-book {
+  --ripple: var(--color-book);
+  background-color: var(--color-book);
+  color: var(--color-ink);
+}
+.btn-book:hover {
+  background-color: var(--color-book-dark);
 }
 
 /* ---------- small icons wiggle when hovered or touched ---------- */
@@ -322,4 +338,47 @@ main {
     transform: none !important;
     clip-path: none !important;
   }
+}
+
+/* ---------- Urdu (Google Translate) mode, switched on by the EN / اردو toggle ---------- */
+/* hide every piece of Google's own UI: top banner, hover tooltips, highlight */
+iframe.skiptranslate,
+.skiptranslate > iframe,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.goog-te-spinner-pos,
+#google_translate_element {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+}
+.goog-text-highlight {
+  background: none !important;
+  box-shadow: none !important;
+}
+/* Urdu script font and roomier lines; each block takes its direction from its own text,
+   so Urdu reads right-to-left while phone numbers and English names stay left-to-right */
+html.lang-ur body {
+  font-family: var(--font-urdu);
+}
+html.lang-ur :is(p, li, dd, dt, h1, h2, h3, h4, h5, h6, summary, blockquote, label, td, th) {
+  unicode-bidi: plaintext;
+}
+html.lang-ur :is(p, li, dd, dt, summary, blockquote, td) {
+  line-height: 2.1;
+}
+html.lang-ur :is(h1, h2, h3, h4, h5, h6) {
+  line-height: 1.7;
+}
+/* headings split into per-word masks (SectionHeading) hold no bare text to detect direction from */
+html.lang-ur h2:has(.rw) {
+  unicode-bidi: isolate;
+  direction: rtl;
+}
+/* Nastaliq letters are taller than Latin ones: let the hero's line masks show them whole */
+html.lang-ur .overflow-hidden:has(> .animate-line-up),
+html.lang-ur h1.overflow-hidden {
+  overflow: visible;
 }

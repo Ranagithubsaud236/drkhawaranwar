@@ -41,7 +41,7 @@ export default function ArticlePage({ page, hero }: { page: Page; hero?: Hero })
               href="https://wa.me/923337574732"
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ripple shrink-0 rounded-full bg-brand px-7 py-3.5 text-sm font-semibold transition hover:bg-brand-dark"
+              className="btn-ripple btn-book shrink-0 rounded-full px-7 py-3.5 text-sm font-bold transition"
             >
               Book a Consultation
             </a>

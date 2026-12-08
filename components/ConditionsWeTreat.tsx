@@ -73,7 +73,7 @@ export default function ConditionsWeTreat() {
             className={`group flex ${TILE} flex-col items-center justify-center px-5 text-center text-white ${NAVY}`}
           >
             <h3 className="text-lg font-semibold tracking-wide uppercase">Book Your Appointment</h3>
-            <span className="mt-3 inline-block rounded-full bg-brand px-5 py-2 text-[11px] font-semibold tracking-[0.1em] text-white uppercase transition-colors group-hover:bg-brand-dark">
+            <span className="mt-3 inline-block rounded-full bg-[#ffd700] px-5 py-2 text-[11px] font-bold tracking-[0.1em] text-ink uppercase transition-colors group-hover:bg-[#f2c200]">
               Book Appointment
             </span>
           </a>

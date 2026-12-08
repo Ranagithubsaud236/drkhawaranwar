@@ -34,7 +34,7 @@ export default function Sidebar({ toc }: { toc: { id: string; heading: string }[
         </span>
         <p className="mt-4 text-lg font-semibold">Book an Appointment</p>
         <p className="mt-1 text-[13.5px] text-white/75">Call or WhatsApp to choose your clinic and day.</p>
-        <a href="https://wa.me/923337574732" target="_blank" rel="noopener noreferrer" className="mt-5 block rounded-full bg-brand py-3 text-center text-sm font-semibold transition hover:bg-brand-dark">
+        <a href="https://wa.me/923337574732" target="_blank" rel="noopener noreferrer" className="mt-5 block rounded-full btn-book py-3 text-center text-sm font-bold transition">
           WhatsApp 0333-7574732
         </a>
         <a href="tel:+923337574732" className="mt-2.5 flex items-center justify-center gap-2 rounded-full border border-white/20 py-3 text-sm font-semibold transition hover:bg-white/10">

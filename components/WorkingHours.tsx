@@ -57,7 +57,7 @@ export default function WorkingHours() {
             href="https://wa.me/923337574732"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-block rounded-full bg-brand px-8 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark"
+            className="btn-book mt-6 inline-block rounded-full px-8 py-3 text-sm font-bold transition"
           >
             Book Appointment
           </a>

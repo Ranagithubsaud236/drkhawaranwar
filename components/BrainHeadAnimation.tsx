@@ -6,7 +6,7 @@ import { useEffect, useRef } from "react";
  * Hero animation (plays once, then stays alive):
  *  1. starts zoomed deep inside blue neuron fibres with travelling impulses
  *  2. pulls back through the dense neural mass
- *  3. ends on a glowing blue head with a golden brain made of those fibres
+ *  3. ends on a glowing blue head with a bright sky-blue brain made of those fibres (site theme)
  *
  * Everything is drawn on canvas in a fixed 640x360 "world", scaled to fit.
  */
@@ -210,7 +210,7 @@ export default function BrainHeadAnimation({ className = "" }: { className?: str
       const hc = toScreen({ x: 420, y: 150 }, s, f);
       const bg = ctx.createRadialGradient(hc.x, hc.y, 0, hc.x, hc.y, Math.max(cssW, cssH) * 0.8);
       bg.addColorStop(0, `rgb(${lerp(16, 8, headIn)}, ${lerp(36, 22, headIn)}, ${lerp(74, 52, headIn)})`);
-      bg.addColorStop(1, "#0e1920");
+      bg.addColorStop(1, "#0a2540");
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, cssW, cssH);
 
@@ -256,14 +256,14 @@ export default function BrainHeadAnimation({ className = "" }: { className?: str
         ctx.globalCompositeOperation = "source-over";
       }
 
-      // golden glow behind the brain
+      // sky-blue glow behind the brain
       if (gold > 0) {
         ctx.globalCompositeOperation = "lighter";
         ctx.globalAlpha = gold;
         const gg = ctx.createRadialGradient(BRAIN.cx, BRAIN.cy, 5, BRAIN.cx, BRAIN.cy + 10, 120);
-        gg.addColorStop(0, "rgba(255, 170, 70, 0.45)");
-        gg.addColorStop(0.6, "rgba(255, 120, 40, 0.15)");
-        gg.addColorStop(1, "rgba(255, 120, 40, 0)");
+        gg.addColorStop(0, "rgba(96, 165, 250, 0.45)");
+        gg.addColorStop(0.6, "rgba(59, 130, 246, 0.15)");
+        gg.addColorStop(1, "rgba(59, 130, 246, 0)");
         ctx.fillStyle = gg;
         ctx.beginPath();
         ctx.arc(BRAIN.cx, BRAIN.cy + 10, 120, 0, Math.PI * 2);
@@ -275,9 +275,9 @@ export default function BrainHeadAnimation({ className = "" }: { className?: str
       ctx.globalAlpha = 1;
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
-      const r = Math.round(lerp(105, 255, gold));
-      const g = Math.round(lerp(160, 178, gold));
-      const b = Math.round(lerp(255, 95, gold));
+      const r = Math.round(lerp(105, 165, gold));
+      const g = Math.round(lerp(160, 212, gold));
+      const b = Math.round(lerp(255, 255, gold));
       const lwCore = lerp(0.35, 1.5, zoomLevel);
       ctx.lineWidth = (lwCore * 4) / s;
       ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${lerp(0.05, 0.12, zoomLevel)})`;
@@ -306,9 +306,9 @@ export default function BrainHeadAnimation({ className = "" }: { className?: str
           continue;
         }
         const fade = Math.min(1, p.age * 3) * Math.min(1, (pts.length - head_) / 12);
-        const pr = Math.round(lerp(240, 255, gold));
-        const pg = Math.round(lerp(215, 236, gold));
-        const pb = Math.round(lerp(255, 190, gold));
+        const pr = Math.round(lerp(240, 225, gold));
+        const pg = Math.round(lerp(215, 242, gold));
+        const pb = 255;
 
         ctx.beginPath();
         ctx.moveTo(pts[tail].x, pts[tail].y);
