@@ -43,16 +43,12 @@ function patchDomForTranslate() {
   };
 }
 
-export default function LanguageToggle() {
-  const [lang, setLang] = useState<Lang>("en");
-
-  useEffect(() => {
-    const current = readLang();
-    if (current !== "ur") return;
-    setLang(current); // eslint-disable-line react-hooks/set-state-in-effect -- cookie is only readable in the browser
-    document.documentElement.classList.add("lang-ur");
-    patchDomForTranslate();
-    if (document.getElementById("gt-script")) return;
+/** Load Google's translator once (on hover/focus/touch of the switch, or straight away for Urdu visitors). */
+let loader: Promise<HTMLSelectElement> | null = null;
+function loadTranslator(): Promise<HTMLSelectElement> {
+  if (loader) return loader;
+  patchDomForTranslate();
+  loader = new Promise((resolve, reject) => {
     window.googleTranslateElementInit = () => {
       new window.google!.translate.TranslateElement({ pageLanguage: "en", includedLanguages: "en,ur", autoDisplay: false }, "google_translate_element");
     };
@@ -60,8 +56,79 @@ export default function LanguageToggle() {
     s.id = "gt-script";
     s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
     s.async = true;
+    s.onerror = () => {
+      loader = null;
+      reject(new Error("translator failed to load"));
+    };
     document.body.appendChild(s);
+    const t0 = Date.now();
+    const poll = () => {
+      const sel = document.querySelector<HTMLSelectElement>(".goog-te-combo");
+      if (sel && sel.options.length > 0) resolve(sel);
+      else if (Date.now() - t0 > 20000) reject(new Error("translator timed out"));
+      else setTimeout(poll, 80);
+    };
+    poll();
+  });
+  return loader;
+}
+
+const isTranslated = () => document.documentElement.classList.contains("translated-rtl") || document.documentElement.classList.contains("translated-ltr");
+
+/** Switch the page to Urdu in place, without reloading. */
+function translateToUrdu(sel: HTMLSelectElement) {
+  const fire = () => {
+    sel.value = "ur";
+    sel.dispatchEvent(new Event("change"));
+  };
+  fire();
+  setTimeout(() => !isTranslated() && fire(), 1200); // Google sometimes ignores the first change event
+}
+
+export default function LanguageToggle() {
+  const [lang, setLang] = useState<Lang>("en");
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    if (readLang() !== "ur") {
+      // get the translator ready in the background a few seconds after the page has loaded,
+      // so tapping اردو switches in about a second instead of waiting for Google's scripts
+      let idle = 0;
+      const warm = () => {
+        idle = window.setTimeout(() => {
+          if (typeof requestIdleCallback === "function") requestIdleCallback(() => loadTranslator().catch(() => {}), { timeout: 3000 });
+          else loadTranslator().catch(() => {});
+        }, 2500);
+      };
+      if (document.readyState === "complete") warm();
+      else window.addEventListener("load", warm, { once: true });
+      return () => {
+        window.removeEventListener("load", warm);
+        clearTimeout(idle);
+      };
+    }
+    setLang("ur"); // eslint-disable-line react-hooks/set-state-in-effect -- cookie is only readable in the browser
+    document.documentElement.classList.add("lang-ur");
+    loadTranslator().catch(() => {}); // Google translates on its own when it finds the cookie
   }, []);
+
+  // the spinner stays until Google has actually translated the page
+  useEffect(() => {
+    if (!busy) return;
+    const done = () => isTranslated() && setBusy(false);
+    const mo = new MutationObserver(done);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    const giveUp = setTimeout(() => setBusy(false), 20000);
+    done();
+    return () => {
+      mo.disconnect();
+      clearTimeout(giveUp);
+    };
+  }, [busy]);
+
+  const preload = () => {
+    loadTranslator().catch(() => {});
+  };
 
   // swipe the switch left/right as well as tapping it
   const startX = useRef<number | null>(null);
@@ -71,7 +138,15 @@ export default function LanguageToggle() {
     if (next === lang) return;
     setLang(next);
     setCookie(next);
-    setTimeout(() => location.reload(), 250); // let the knob finish sliding
+    if (next === "en") {
+      location.reload(); // a fresh load is the quickest way back to the original English text
+      return;
+    }
+    document.documentElement.classList.add("lang-ur");
+    setBusy(true);
+    loadTranslator()
+      .then(translateToUrdu)
+      .catch(() => location.reload()); // fall back to the cookie + reload route
   };
 
   const ur = lang === "ur";
@@ -82,8 +157,12 @@ export default function LanguageToggle() {
         type="button"
         role="switch"
         aria-checked={ur}
+        aria-busy={busy}
         aria-label={ur ? "Switch to English" : "اردو میں دیکھیں (Switch to Urdu)"}
+        onPointerEnter={preload}
+        onFocus={preload}
         onPointerDown={(e) => {
+          preload();
           startX.current = e.clientX;
           swiped.current = false;
         }}
@@ -103,11 +182,13 @@ export default function LanguageToggle() {
         className="relative grid h-8 touch-pan-y select-none w-[104px] grid-cols-2 items-center rounded-full bg-white/15 p-1 text-[12px] font-bold ring-1 ring-white/25 transition hover:bg-white/20"
       >
         <span
-          className={`absolute top-1 bottom-1 left-1 w-[48px] rounded-full bg-book shadow transition-transform duration-300 ease-out ${ur ? "translate-x-[48px]" : ""}`}
+          className={`absolute top-1 bottom-1 left-1 flex w-[48px] items-center justify-center rounded-full bg-book shadow transition-transform duration-300 ease-out ${ur ? "translate-x-[48px]" : ""}`}
           aria-hidden="true"
-        />
+        >
+          {busy && <span className="size-3.5 animate-spin rounded-full border-2 border-ink/25 border-t-ink" />}
+        </span>
         <span className={`relative z-10 transition-colors ${ur ? "text-white/80" : "text-ink"}`}>EN</span>
-        <span lang="ur" className={`relative z-10 font-urdu text-[13px] leading-none transition-colors ${ur ? "text-ink" : "text-white/80"}`}>
+        <span lang="ur" className={`relative z-10 ${busy ? "opacity-0" : ""} font-urdu text-[13px] leading-none transition-colors ${ur ? "text-ink" : "text-white/80"}`}>
           اردو
         </span>
       </button>
